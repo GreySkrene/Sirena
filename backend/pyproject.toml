@@ -1,0 +1,30 @@
+[project]
+name = "amadeus-backend"
+version = "0.1.0"
+description = "Local-first catalog and streaming backend for Sirena"
+license = { text = "PolyForm-Noncommercial-1.0.0" }
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.140.13,<0.144",
+  "uvicorn>=0.53,<0.54",
+  "sqlalchemy>=2.0.54,<2.1",
+  "pydantic-settings>=2.15,<3",
+  "alembic>=1.20,<1.21",
+  # Supplies a pinned, cross-platform FFmpeg executable in its wheel. Sirena
+  # invokes it as a separate process and never downloads binaries at runtime.
+  "imageio-ffmpeg>=0.8.2,<0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=9,<10", "httpx2>=2.13,<3"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["../tests/backend"]
+pythonpath = ["."]

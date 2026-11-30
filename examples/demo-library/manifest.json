@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "playlist": "Test - Examples",
+  "artist": "GreySkrene",
+  "license": "CC-BY-NC-4.0",
+  "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "attribution": "GreySkrene",
+  "showcase_only": "These derived audio examples are provided to demonstrate Sirena and are licensed under CC BY-NC 4.0. Noncommercial sharing and adaptation are permitted with attribution to GreySkrene, a link to the license, and an indication of changes.",
+  "tracks": [
+    {
+      "filename": "Test - Examples/01-wish-in-my-pocket.wav",
+      "title": "Wish In My Pocket (2)",
+      "personal_rating": 5,
+      "playlist": "Test - Examples",
+      "duration_seconds": 165.6,
+      "sha256": "109f11e5eaf60b209914d512ab562b4ceb506d2a9120c3429b68c3b337b18a3c",
+      "artist": "GreySkrene"
+    },
+    {
+      "filename": "Test - Examples/02-shadow-ascension.wav",
+      "title": "Shadow Ascension (9)",
+      "personal_rating": 4,
+      "playlist": "Test - Examples",
+      "duration_seconds": 134.424,
+      "sha256": "e15d1aff52a540ba4bb1d17eee3e1786ef3b64a7c2374bc33251bcffc9b17f34",
+      "artist": "GreySkrene"
+    },
+    {
+      "filename": "Test - Examples/03-impinion.wav",
+      "title": "Impinion",
+      "personal_rating": null,
+      "playlist": "Test - Examples",
+      "duration_seconds": 78.96,
+      "sha256": "75c2a35b67cc3adb6b46e72e10a0d5f4b8df4250f65e743b4442c35e93aa8005",
+      "artist": "GreySkrene"
+    }
+  ]
+}
