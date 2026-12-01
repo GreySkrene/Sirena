@@ -75,7 +75,7 @@ Sirena is currently a personal, Windows-first local application. The PC and Sire
 
 ## Included demo library
 
-For a small, self-contained first run, register [`examples/demo-library`](examples/demo-library) as a library root and scan it. Its `Test - Examples` source playlist contains three compact, full-song WAV derivatives by GreySkrene: one illustrative 5-star track, one 4-star track, and one unrated track. The reduced mono 16 kHz copies keep the repository small and leave the original library files unchanged.
+For a self-contained first run, register [`examples/demo-library`](examples/demo-library) as a library root and scan it. Its `Test - Examples` source playlist contains five full-song WAV files by GreySkrene: one illustrative 5-star track, one 4-star track, and three unrated tracks. These are full-quality stereo 48 kHz copies; the original library files remain unchanged.
 
 The intended ratings and SHA-256 checksums are recorded in [`manifest.json`](examples/demo-library/manifest.json). Ratings are deliberately not inferred from folders or imported manifests, so apply the two example ratings manually after scanning. The included recordings are licensed for noncommercial sharing and adaptation with attribution under [CC BY-NC 4.0](examples/demo-library/LICENSE.md).
 

@@ -5,7 +5,7 @@
   "license": "CC-BY-NC-4.0",
   "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
   "attribution": "GreySkrene",
-  "showcase_only": "These derived audio examples are provided to demonstrate Sirena and are licensed under CC BY-NC 4.0. Noncommercial sharing and adaptation are permitted with attribution to GreySkrene, a link to the license, and an indication of changes.",
+  "showcase_only": "These audio examples are provided to demonstrate Sirena and are licensed under CC BY-NC 4.0. Noncommercial sharing and adaptation are permitted with attribution to GreySkrene, a link to the license, and an indication of changes.",
   "tracks": [
     {
       "filename": "Test - Examples/01-wish-in-my-pocket.wav",
@@ -13,17 +13,19 @@
       "personal_rating": 5,
       "playlist": "Test - Examples",
       "duration_seconds": 165.6,
-      "sha256": "109f11e5eaf60b209914d512ab562b4ceb506d2a9120c3429b68c3b337b18a3c",
-      "artist": "GreySkrene"
+      "sha256": "f3b6507ee8e0f92664c74ad34b521aa180d48d517e1a6b34f10ad3282913518d",
+      "artist": "GreySkrene",
+      "source_url": "https://suno.com/song/84db3fbc-ece3-4331-a12c-2e791869a47f"
     },
     {
-      "filename": "Test - Examples/02-shadow-ascension.wav",
-      "title": "Shadow Ascension (9)",
+      "filename": "Test - Examples/02-under-the-stars.wav",
+      "title": "Under the Stars",
       "personal_rating": 4,
       "playlist": "Test - Examples",
-      "duration_seconds": 134.424,
-      "sha256": "e15d1aff52a540ba4bb1d17eee3e1786ef3b64a7c2374bc33251bcffc9b17f34",
-      "artist": "GreySkrene"
+      "duration_seconds": 82.16,
+      "sha256": "a2352747b3dce52f9db291f633fb90ea6637b5db4dd2c628112ad9644400c8de",
+      "artist": "GreySkrene",
+      "source_url": "https://suno.com/song/ab2dc430-ace9-469c-ba9a-48952301b134"
     },
     {
       "filename": "Test - Examples/03-impinion.wav",
@@ -31,8 +33,29 @@
       "personal_rating": null,
       "playlist": "Test - Examples",
       "duration_seconds": 78.96,
-      "sha256": "75c2a35b67cc3adb6b46e72e10a0d5f4b8df4250f65e743b4442c35e93aa8005",
-      "artist": "GreySkrene"
+      "sha256": "4faacec386c86242f339ccedcae478eb9b509080076344508f0fd49a48fb54bf",
+      "artist": "GreySkrene",
+      "source_url": "https://suno.com/song/5d3d8f44-2556-498a-b7b6-253bfa9b4e34"
+    },
+    {
+      "filename": "Test - Examples/04-the-house-of-asmodeus.wav",
+      "title": "The House of Asmodeus",
+      "personal_rating": null,
+      "playlist": "Test - Examples",
+      "duration_seconds": 411.12,
+      "sha256": "278dfed32dee3bbda96b2b3b94f8ade258b0715c19e3aa32af175cacd28f5bab",
+      "artist": "GreySkrene",
+      "source_url": "https://suno.com/song/1404f93e-633e-4e3b-a262-ce890d693015"
+    },
+    {
+      "filename": "Test - Examples/05-anywhere-remastered-x2-cover.wav",
+      "title": "Anywhere (Remastered x2) (Cover)",
+      "personal_rating": null,
+      "playlist": "Test - Examples",
+      "duration_seconds": 253.0,
+      "sha256": "d204272b4c7dc982738b8506654644f6beaedfe2d7f5891aec41277865fb4a7d",
+      "artist": "GreySkrene",
+      "source_url": "https://suno.com/song/48f07794-bb70-4abc-814c-01e6040673b3"
     }
   ]
 }
