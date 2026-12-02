@@ -217,7 +217,7 @@ Each startup writes a timestamped SQLite backup under `data/backups/` and a matc
 
 These artifacts contain catalog data—ratings, classifications, annotations, source playlists, provenance, batches, and collections—not WAV files or copied audio. `POST /api/durability/snapshot` creates an extra snapshot, and `GET /api/durability` reports the latest retained artifact names.
 
-To restore a supported JSON export (legacy version 1 or the current version 2), first stop Sirena and any SQLite browser. From the project root, use the execution-policy-safe offline command and its explicit confirmation:
+To restore a supported JSON export (legacy versions 1–4 or the current version 5), first stop Sirena and any SQLite browser. From the project root, use the execution-policy-safe offline command and its explicit confirmation:
 
 ```powershell
 .\Restore-Sirena.cmd -ExportPath .\data\exports\catalog-YYYYMMDDTHHMMSSffffffZ.json -Confirm
