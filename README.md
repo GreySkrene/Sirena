@@ -14,7 +14,7 @@ and the FFmpeg delivery dependency are covered in
 
 The current app includes Library, Organize, Daily 10, Collections, and Explore workflows; a persistent player; local backups and JSON exports; and localhost-first launch, repair, and offline restore tools. An optional private Telegram companion can deliver the Daily 10 as playable listening copies and save ratings and classifications from a phone. A narrow local companion API supports status, search, Explore previews, and deterministic recommendation requests without exposing media paths or invoking an AI model by default.
 
-Sirena is currently a personal, Windows-first local application. The PC and Sirena server must remain running for Telegram delivery and replies, LAN access is opt-in, and external imports, collection lineage/history controls, long-running background service support, and further polish remain planned. Use `sirena start`, `sirena status`, and `sirena stop` after installing the optional command; see the setup and status sections below.
+Sirena is an actively developed personal, Windows-first local application rather than a finished commercial product. The PC and Sirena server must remain running for Telegram delivery and replies, LAN access is opt-in, and external imports, collection lineage/history controls, long-running background service support, and further polish remain planned. Use `sirena start`, `sirena status`, and `sirena stop` after installing the optional command; see the setup and status sections below.
 
 <details>
 <summary>Listen on Suno</summary>
@@ -91,6 +91,12 @@ From the project root, run the execution-policy-safe repair launcher. It creates
 
 ```powershell
 .\Repair-Sirena.cmd -Repair
+```
+
+To try Sirena with the included five-song demo, run this while the server is stopped. The command registers and scans only the supplied demo folder, writes catalog and report data under the project, and does not modify the WAV files:
+
+```powershell
+.\Start-Sample-Scan.cmd -LibraryRoot .\examples\demo-library -SampleLimit 5 -DisplayName "Included demo library"
 ```
 
 ## Start Sirena
@@ -172,7 +178,7 @@ The command only reads source media; it does not rename, move, retag, or modify 
 <details>
 <summary>Settings, customization, repair, and shortcut</summary>
 
-By default, Sirena stores its catalog in `data/`. Copy `.env.example` to `.env` only to override project-local catalog or backup locations; `.env` is ignored by Git. Register library roots through the app, not committed configuration.
+By default, Sirena stores its catalog in `data/`. Copy `.env.example` to `.env` only to override project-local catalog or backup locations; `.env` is ignored by Git. Library roots are stored in the local catalog rather than committed configuration. The guarded sample-scan command above registers a root while previewing it; full scans accept only an already registered root.
 
 To validate the installed environment without changing dependencies or the build:
 
@@ -273,6 +279,6 @@ Completed work includes the approved read-only full-library import, durable loca
 
 Open work includes version inference, song-family tools, external imports, collection lineage/history controls, a persistent background-service or tray mode, broader real-device review, firewall-rule execution, LAN opt-in completion, shortcut execution confirmation, optional model-assisted recommendations, and further visual polish.
 
-The working plan is in [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md).
+The current forward-looking work is in [docs/ROADMAP.md](docs/ROADMAP.md). The detailed product plan and project evolution remain in [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md).
 
 </details>

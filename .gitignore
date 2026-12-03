@@ -15,20 +15,13 @@ frontend/dist/
 frontend/coverage/
 
 # Sirena local state
-config/*.local.json
-data/*.db
-data/*.db-*
-data/*.sqlite3
-data/*.sqlite3-*
-data/backups/
-data/reports/
-data/logs/
-data/run/
-data/telegram-audio/
-data/telegram-audio-validation/
-logs/
-cache/
-exports/
+/config/*
+!/config/.gitkeep
+/data/*
+!/data/.gitkeep
+/logs/
+/cache/
+/exports/
 
 # Private catalog notes retained locally, never published with the source tree
 docs/PLAYLIST_REGISTRY.md

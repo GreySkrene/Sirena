@@ -10,7 +10,8 @@ $scripts = @(
     "Install-SirenaShortcut.ps1",
     "Install-SirenaCommand.ps1",
     "Restore-Sirena.ps1",
-    "Start-Full-Scan.ps1"
+    "Start-Full-Scan.ps1",
+    "Start-Sample-Scan.ps1"
 )
 
 foreach ($relativePath in $scripts) {
@@ -75,6 +76,67 @@ Assert-NotContains -Path $launcherPath -Text "netsh"
 
 $launcherCmdPath = Join-Path $projectRoot "Start-Sirena.cmd"
 Assert-Contains -Path $launcherCmdPath -Text 'Start-Sirena.ps1" %*'
+
+# Sample scans must resolve a root relative to the caller before switching to
+# backend/. This preserves the explicitly requested root and prevents a failed
+# scan from registering a backend-relative lookalike path.
+$sampleScanPath = Join-Path $projectRoot "Start-Sample-Scan.ps1"
+$sampleScanCmdPath = Join-Path $projectRoot "Start-Sample-Scan.cmd"
+if (-not (Test-Path -LiteralPath $sampleScanCmdPath -PathType Leaf)) {
+    throw "Sample scan command wrapper is missing: $sampleScanCmdPath"
+}
+Assert-Contains -Path $sampleScanCmdPath -Text 'Start-Sample-Scan.ps1" %*'
+Assert-Contains -Path $sampleScanPath -Text "function Resolve-SampleLibraryRoot"
+Assert-Contains -Path $sampleScanPath -Text '$resolvedLibraryRoot = Resolve-SampleLibraryRoot -Path $LibraryRoot'
+Assert-Contains -Path $sampleScanPath -Text '"--root", $resolvedLibraryRoot'
+$sampleScanContent = Get-Content -LiteralPath $sampleScanPath -Raw
+if ($sampleScanContent.IndexOf('$resolvedLibraryRoot = Resolve-SampleLibraryRoot -Path $LibraryRoot') -gt $sampleScanContent.IndexOf('Push-Location')) {
+    throw "Sample root must be resolved before the script changes to backend/."
+}
+
+function Get-SampleScanFunctionText {
+    param([string]$Name)
+
+    $sampleTokens = $null
+    $sampleErrors = $null
+    $sampleAst = [System.Management.Automation.Language.Parser]::ParseFile($sampleScanPath, [ref]$sampleTokens, [ref]$sampleErrors)
+    $definition = $sampleAst.Find({ param($node) $node -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -eq $Name }, $true)
+    if ($null -eq $definition) {
+        throw "Expected Start-Sample-Scan.ps1 to define $Name."
+    }
+    return $definition.Extent.Text
+}
+
+$sampleCallerDirectory = Join-Path ([IO.Path]::GetTempPath()) ("sirena-sample-root-test-" + [guid]::NewGuid().ToString("N"))
+$sampleLibraryDirectory = Join-Path $sampleCallerDirectory "demo-library"
+New-Item -ItemType Directory -Path $sampleLibraryDirectory -Force | Out-Null
+try {
+    . ([scriptblock]::Create((Get-SampleScanFunctionText -Name "Resolve-SampleLibraryRoot")))
+    Push-Location $sampleCallerDirectory
+    try {
+        $resolvedSampleRoot = Resolve-SampleLibraryRoot -Path ".\demo-library"
+    }
+    finally {
+        Pop-Location
+    }
+    if ($resolvedSampleRoot -ne [IO.Path]::GetFullPath($sampleLibraryDirectory)) {
+        throw "Expected caller-relative sample root to resolve to $sampleLibraryDirectory, got $resolvedSampleRoot"
+    }
+    $missingRootRejected = $false
+    try {
+        [void](Resolve-SampleLibraryRoot -Path ".\missing-library")
+    }
+    catch {
+        $missingRootRejected = $true
+    }
+    if (-not $missingRootRejected) {
+        throw "Expected a missing sample root to be rejected before the scan runs."
+    }
+}
+finally {
+    Remove-Item -LiteralPath Function:\Resolve-SampleLibraryRoot -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $sampleCallerDirectory -Recurse -Force -ErrorAction SilentlyContinue
+}
 
 # The global `sirena` command is intentionally a very thin wrapper. It must
 # locate the repository from its own location, then route start/stop/status
